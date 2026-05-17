@@ -49,3 +49,43 @@ def rodar_exemplo(titulo, variaveis, clausulas):
     else:
         print("Resultado: INSATISFATÍVEL")
 
+#====================================================================
+#====================================================================
+
+if __name__ == "__main__":
+    print("==========================================================")
+    print("   SAT SOLVER — Demonstração com Força Bruta")
+    print("==========================================================")
+
+    # Exemplo 1 — fórmula satisfatível com 3 variáveis
+    rodar_exemplo(
+        "EXEMPLO 1 — Fórmula Satisfatível (3 variáveis)",
+        variaveis=[1, 2, 3],
+        clausulas=[
+            [1, 2],    # x1 ou x2
+            [-1, 3],   # não x1 ou x3
+            [-2, -3],  # não x2 ou não x3
+        ]
+    )
+
+    # Exemplo 2 — contradição direta (insatisfatível)
+    rodar_exemplo(
+        "EXEMPLO 2 — Contradição Direta (Insatisfatível)",
+        variaveis=[1],
+        clausulas=[
+            [1],   # x1 precisa ser verdadeiro
+            [-1],  # x1 precisa ser falso — impossível
+        ]
+    )
+
+    # Exemplo 3 — fórmula com 4 variáveis (16 combinações)
+    rodar_exemplo(
+        "EXEMPLO 3 — Fórmula com 4 Variáveis (2⁴=16)",
+        variaveis=[1, 2, 3, 4],
+        clausulas=[
+            [1, 2, -3],
+            [-1, 3, 4],
+            [2, -3, -4],
+            [-2, -1, 3],
+        ]
+    )
